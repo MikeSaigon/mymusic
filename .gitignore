@@ -1,0 +1,15 @@
+# System files
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Large Media Files
+*.wav
+*.mov
+*.mp4
+
+# Temporary files
+temp_*
+file_list.txt
