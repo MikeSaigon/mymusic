@@ -9,6 +9,7 @@ __pycache__/
 *.wav
 *.mov
 *.mp4
+*.zip
 
 # Temporary files
 temp_*

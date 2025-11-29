@@ -273,6 +273,7 @@ body {
 }
 
 input[type="range"] {
+    appearance: none;
     -webkit-appearance: none;
     width: 100px;
     height: 4px;
@@ -297,29 +298,68 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 /* Responsive */
 @media (max-width: 768px) {
+    body {
+        height: auto;
+        overflow-y: auto;
+    }
+
     .app-container {
         flex-direction: column;
+        height: auto;
     }
 
     .sidebar {
         width: 100%;
-        height: 30%;
-        /* Collapsed sidebar */
+        height: auto;
+        max-height: 400px;
+        /* Limit height of playlist on mobile */
         border-right: none;
-        border-bottom: 1px solid #282828;
+        border-top: 1px solid #282828;
+        order: 2;
+        /* Move playlist below player */
+        padding: 16px;
     }
 
     .main-content {
-        height: 70%;
+        height: auto;
+        min-height: 100vh;
+        /* Ensure player takes up full screen initially */
+        order: 1;
+        /* Player on top */
+        padding: 20px 0;
+        align-items: flex-start;
+        /* Align to top so it doesn't center vertically if content is tall */
+        padding-top: 40px;
     }
 
     .player-container {
-        width: 90%;
-        padding: 24px;
+        width: 100%;
+        max-width: 350px;
+        /* Prevent it from being too wide on tablets */
+        padding: 20px;
+        margin: 0 auto;
+        box-shadow: none;
+        /* Simplify on mobile */
+        background: rgba(255, 255, 255, 0.08);
     }
 
     .album-art-container {
-        width: 180px;
-        height: 180px;
+        width: 200px;
+        height: 200px;
+        margin-bottom: 20px;
+    }
+
+    .track-info h2 {
+        font-size: 20px;
+    }
+
+    .controls {
+        gap: 16px;
+    }
+
+    .play-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
     }
 }
